@@ -1,78 +1,145 @@
-<h1>Our Products</h1>
+
+<h1>ElectroShop</h1>
+
+<!-- Part 4: Order Status -->
+
+<div class="order-status">
+
+  <h2>Order Status</h2>
+
+  @switch (orderStatus) {
+
+    @case ('Pending') {
+      <p>Your order is waiting for confirmation.</p>
+    }
+
+    @case ('Processing') {
+      <p>Your order is being prepared.</p>
+    }
+
+    @case ('Shipped') {
+      <p>Your order has been shipped.</p>
+    }
+
+    @case ('Delivered') {
+      <p>Your order has been delivered.</p>
+    }
+
+    @default {
+      <p>Unknown Order Status</p>
+    }
+
+  }
+
+</div>
+
+
+<!-- Part 7: Product Categories -->
+
+<div class="categories">
+
+  <h2>Product Categories</h2>
+
+  <p>All Products | Electronics | Accessories</p>
+
+  @if (selectedCategory === 'All Products') {
+    <p>You selected All Products.</p>
+  }
+
+  @else if (selectedCategory === 'Electronics') {
+    <p>You selected Electronics.</p>
+  }
+
+  @else if (selectedCategory === 'Accessories') {
+    <p>You selected Accessories.</p>
+  }
+
+</div>
+
+
+<!-- Part 2: @for -->
+
+<h2>Our Products</h2>
+
 <div class="products-container">
-    <div class="product-card">
-<!-- Product 1 -->
-<div>
-    <h2>{{ products[0].name }}</h2>
-    <p>{{ products[0].description }}</p>
-    <p>{{ products[0].price }} JD</p>
 
-    <img [src]="products[0].image" width="150">
+  @for (p of products; track p.id) {
 
-    <button [disabled]="!products[0].isAvailable"
-            (click)="buy()">
-        Buy Now
-    </button></div>
+    <!-- Part 5: ngClass -->
+
+    <div class="product-card"
+
+      [ngClass]="{
+        'discount-card': p.discount > 0,
+        'available-card': p.isAvailable,
+        'unavailable-card': !p.isAvailable,
+        'premium-card': p.price > 500
+      }"
+
+      [ngStyle]="{
+        'opacity': p.isAvailable ? 1 : 0.6
+      }">
+
+      <img [src]="p.image" [alt]="p.name">
+
+      <h2>{{ p.name }}</h2>
+
+      <p>{{ p.description }}</p>
+
+      <p>Category: {{ p.category }}</p>
+
+
+      <!-- Part 6: ngStyle -->
+
+      <p [ngStyle]="{
+        'color': p.discount > 0 ? 'red' : 'black',
+        'font-size': p.price > 500 ? '24px' : '18px'
+      }">
+
+        {{ p.price }} JD
+
+      </p>
+
+
+      <!-- Part 3: Availability -->
+
+      @if (p.isAvailable) {
+        <p class="available">Available</p>
+      }
+
+      @else {
+        <p class="unavailable">Out of Stock</p>
+      }
+
+
+      <!-- Discount -->
+
+      @if (p.discount > 0) {
+        <p class="offer">
+          Special Offer: {{ p.discount }}%
+        </p>
+      }
+
+      @else {
+        <p>No Discount</p>
+      }
+
+
+      <!-- Premium Product -->
+
+      @if (p.price > 500) {
+        <p class="premium">Premium Product</p>
+      }
+
+
+      <!-- Buy Now -->
+
+      @if (p.isAvailable) {
+        <button (click)="buy()">Buy Now</button>
+      }
+
+    </div>
+
+  }
+
 </div>
-
-
-<div class="product-card">
-<!-- Product 2 -->
-<div>
-    <h2>{{ products[1].name }}</h2>
-    <p>{{ products[1].description }}</p>
-    <p>{{ products[1].price }} JD</p>
-
-    <img [src]="products[1].image" width="150">
-
-    <button [disabled]="!products[1].isAvailable"
-            (click)="buy()">
-        Buy Now
-    </button></div>
-</div>
-
-
-<div class="product-card">
-<!-- Product 3 -->
-<div>
-    <h2>{{ products[2].name }}</h2>
-    <p>{{ products[2].description }}</p>
-    <p>{{ products[2].price }} JD</p>
-
-    <img [src]="products[2].image" width="150">
-
-    <button [disabled]="!products[2].isAvailable"
-            (click)="buy()">
-        Buy Now
-    </button>
-</div></div>
-
-<div class="product-card">
-<!-- Product 4 -->
-<div>
-    <h2>{{ products[3].name }}</h2>
-    <p>{{ products[3].description }}</p>
-    <p>{{ products[3].price }} JD</p>
-
-    <img [src]="products[3].image" width="150">
-
-    <button [disabled]="!products[3].isAvailable"
-            (click)="buy()">
-        Buy Now
-    </button>
-</div></div>
-
-<div class="product-card">
-<!-- Product 5 -->
-<div>
-    <h2>{{ products[4].name }}</h2>
-    <p>{{ products[4].description }}</p>
-    <p>{{ products[4].price }} JD</p>
-
-    <img [src]="products[4].image" width="150">
-
-    <button [disabled]="!products[4].isAvailable"
-            (click)="buy()">
-        Buy Now
-    </button></div>
-</div></div>
