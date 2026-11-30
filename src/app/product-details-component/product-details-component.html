@@ -1,24 +1,46 @@
 <h1>Product Details</h1>
 
-<h2>{{ productName }}</h2>
+@for (p of products; track p.id) {
 
-<img [src]="productImage" width="200">
+  @if (p.id === id) {
 
-<p>Description: {{ productDescription }}</p>
+    <div class="details-card">
 
-<p>Price: {{ productPrice }} JD</p>
+      <img [src]="p.image" [alt]="p.name">
 
-<p>Quantity: {{ quantity() }}</p>
-<button (click) = "Increase()">+</button>
+      <h2>{{ p.name }}</h2>
 
-<button (click) = "Decrease()">-</button>
-<p>Available: {{ isAvailable }}</p>
+      <p>{{ p.description }}</p>
 
-<p>Discount: {{ discountPercentage }}%</p>
+      <p>Price: {{ p.price }} JD</p>
 
+      <p>Category: {{ p.category }}</p>
 
-<button (click)="senddata()"
-        [disabled]="quantity() === 0 || !isAvailable">
-    Add to Cart
-</button>
+      @if (p.isAvailable) {
+        <p class="available">Available</p>
+      }
+      @else {
+        <p class="unavailable">Out of Stock</p>
+      }
 
+      @if (p.discount > 0) {
+        <p>Discount: {{ p.discount }}%</p>
+      }
+      @else {
+        <p>No Discount</p>
+      }
+
+    </div>
+
+  }
+
+}
+
+@if (!isFound) {
+  <h2>Product Not Found</h2>
+  <p>This product does not exist.</p>
+}
+
+<a routerLink="/products" class="back-btn">
+  Back to Products
+</a>

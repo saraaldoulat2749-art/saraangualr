@@ -1,0 +1,32 @@
+.not-found {
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.not-found h1 {
+  font-size: 100px;
+  color: #2563eb;
+  margin: 0;
+}
+
+.not-found h2 {
+  font-size: 30px;
+  color: #172554;
+}
+
+.not-found p {
+  color: gray;
+  margin-bottom: 30px;
+}
+
+.back-btn {
+  background-color: #2563eb;
+  color: white;
+  padding: 12px 25px;
+  text-decoration: none;
+  border-radius: 6px;
+}
+
+.back-btn:hover {
+  background-color: #1d4ed8;
+}

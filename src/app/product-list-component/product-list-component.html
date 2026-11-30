@@ -137,7 +137,12 @@
       @if (p.isAvailable) {
         <button (click)="buy()">Buy Now</button>
       }
-
+      
+      <button
+  class="details-btn"
+  [routerLink]="['/products', p.id]">
+  View Details
+</button>
     </div>
 
   }

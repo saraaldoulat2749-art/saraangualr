@@ -1,0 +1,22 @@
+<h1>Product Categories</h1>
+
+@if (isLoading()) {
+
+  <h2>Loading categories...</h2>
+
+}
+@else {
+
+  <div class="categories-container">
+
+    @for (c of categories; track c) {
+
+      <div class="category-card">
+        <h2>{{ c }}</h2>
+      </div>
+
+    }
+
+  </div>
+
+}

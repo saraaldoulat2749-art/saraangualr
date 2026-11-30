@@ -9,8 +9,6 @@ import { Component } from '@angular/core';
 export class NavbarComponent {
   selectedPage:string ="Home";
   
-  changePage(page: string): void {
-    this.selectedPage = page;
-  }
+ 
 
 }

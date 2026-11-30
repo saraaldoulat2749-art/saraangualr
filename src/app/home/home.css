@@ -1,0 +1,55 @@
+.hero {
+  background-color: #172554;
+  color: white;
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.hero h1 {
+  font-size: 42px;
+  margin-bottom: 20px;
+}
+
+.hero p {
+  font-size: 18px;
+  margin-bottom: 30px;
+}
+
+.btn {
+  display: inline-block;
+  background-color: #2563eb;
+  color: white;
+  padding: 12px 25px;
+  margin: 5px;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.btn:hover {
+  background-color: #1d4ed8;
+}
+
+.offers {
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.offers-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.offer-card {
+  background-color: #f1f5f9;
+  padding: 25px;
+  width: 200px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px #cccccc;
+}
+
+.offer-card p {
+  color: red;
+  font-weight: bold;
+}

@@ -1,19 +1,24 @@
-<nav>
-    <button (click)="changePage('Home')">
-        Home
-    </button>
+<nav class="navbar">
 
-    <button (click)="changePage('Products')">
-        Products
-    </button>
+  <h2>ElectroShop</h2>
 
-    <button (click)="changePage('About Us')">
-        About Us
-    </button>
+  <div class="nav-links">
 
-    <button (click)="changePage('Contact Us')">
-        Contact Us
-    </button>
+    <a routerLink="/home"
+       routerLinkActive="active">
+       Home
+    </a>
+
+    <a routerLink="/products"
+       routerLinkActive="active">
+       Products
+    </a>
+
+    <a routerLink="/categories"
+       routerLinkActive="active">
+       Categories
+    </a>
+
+  </div>
+
 </nav>
-
-<h2>Selected Page: {{ selectedPage }}</h2>
