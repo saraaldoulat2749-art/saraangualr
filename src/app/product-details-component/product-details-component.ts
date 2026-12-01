@@ -33,9 +33,10 @@ export class ProductDetailsComponent {
   } 
 }}
 */
-import { Component, OnInit } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-
+import { ProductService } from '../service/product.service';
+import { Product } from '../models/product.model';
 @Component({
   selector: 'app-product-details-component',
   standalone: false,
@@ -43,13 +44,18 @@ import { ActivatedRoute } from '@angular/router';
   styleUrl: './product-details-component.css'
 })
 
-export class ProductDetailsComponent implements OnInit {
+export class ProductDetailsComponent  {
+
+/*  id: number = 0;
+
+  isFound: boolean = false;*/
+ productService = inject(ProductService);
 
   id: number = 0;
 
-  isFound: boolean = false;
+  product: Product | undefined;
 
-  products = [
+ /* products = [
     {
       id: 1,
       name: "Laptop",
@@ -130,11 +136,17 @@ export class ProductDetailsComponent implements OnInit {
       isAvailable: false,
       discount: 0
     }
-  ];
+  ];*/
+ 
+  constructor(private route: ActivatedRoute) {
+     this.id = Number(this.route.snapshot.params['id']);
 
-  constructor(private route: ActivatedRoute) {}
+    this.product = this.productService.getProductById(this.id);
 
-  ngOnInit(): void {
+  }
+  }
+
+ /* ngOnInit(): void {
 
     this.id = Number(this.route.snapshot.paramMap.get('id'));
 
@@ -148,4 +160,4 @@ export class ProductDetailsComponent implements OnInit {
 
   }
 
-}
+}*/

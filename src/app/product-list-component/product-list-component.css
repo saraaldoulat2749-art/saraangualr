@@ -51,7 +51,19 @@ h2 {
   cursor: pointer;
   margin: 5px;
 }
+.delete-btn {
+  background-color: red;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin: 5px;
+}
 
+.delete-btn:hover {
+  background-color: darkred;
+}
 .details-btn:hover {
   background-color: #1d4ed8;
 }

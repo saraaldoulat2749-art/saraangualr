@@ -1,6 +1,7 @@
 
-import { Component } from '@angular/core';
-
+import { Component , inject } from '@angular/core';
+import { ProductService } from '../service/product.service';
+import { Product } from '../models/product.model';
 @Component({
   selector: 'app-product-list-component',
   standalone: false,
@@ -14,7 +15,7 @@ export class ProductListComponent {
 
   selectedCategory: string = 'All Products';
 
-  products = [
+ /* products = [
     {
       id: 1,
       name: "Laptop",
@@ -95,10 +96,30 @@ export class ProductListComponent {
       isAvailable: false,
       discount: 0
     }
-  ];
+  ];*/
 
-  buy(): void {
+  productService = inject(ProductService);
+
+ //products: Product[] = this.productService.getProducts();
+products: Product[] = [];
+
+ngOnInit(): void {
+
+  this.productService.getProductsObservable().subscribe(data => {
+
+    this.products = data;
+
+  });
+
+}
+ buy(): void {
     alert("Thank you for buying!");
   }
+deleteProduct(id: number): void {
 
+  this.productService.deleteProduct(id);
+
+  this.products = this.productService.getProducts();
+
+}
 }

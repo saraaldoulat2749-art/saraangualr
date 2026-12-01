@@ -1,4 +1,4 @@
-<section class="hero">
+<!--<section class="hero">
 
   <h1>Welcome to {{ storeName }}</h1>
 
@@ -38,6 +38,41 @@
       <h3>Smart Watch</h3>
       <p>20% Discount</p>
     </div>
+
+  </div>
+
+</section>-->
+<section class="featured-section">
+
+  <h2>Featured Products</h2>
+
+  <div class="featured-products">
+
+    @for (p of featuredProducts; track p.id) {
+
+      <div class="featured-card">
+
+        <img [src]="p.image">
+
+        <h3>{{ p.name }}</h3>
+
+        <p>{{ p.price }} JD</p>
+
+        <button [routerLink]="['/products', p.id]">
+          View Details
+        </button>
+         <div class="overview">
+
+
+  <p>
+    {{ totalProducts }} Total Products <br>
+    {{ availableProducts }} Available Products
+  </p>
+
+</div>
+      </div>
+
+    }
 
   </div>
 

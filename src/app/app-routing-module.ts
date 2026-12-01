@@ -5,7 +5,7 @@ import { Categories } from './categories/categories';
 import { NotFound } from './not-found/not-found';
 import { ProductListComponent } from './product-list-component/product-list-component';
 import { ProductDetailsComponent } from './product-details-component/product-details-component';
-
+import { AddProduct } from './add-product/add-product';
 const routes: Routes = [
   { path: '', component: Home },
 
@@ -16,6 +16,8 @@ const routes: Routes = [
   { path: 'categories', component: Categories },
 
   { path: 'products/:id', component: ProductDetailsComponent },
+  
+  { path: 'add-product', component: AddProduct },
 
   { path: '**', component: NotFound }
 

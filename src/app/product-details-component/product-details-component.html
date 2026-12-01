@@ -1,4 +1,4 @@
-<h1>Product Details</h1>
+<!--<h1>Product Details</h1>
 
 @for (p of products; track p.id) {
 
@@ -43,4 +43,39 @@
 
 <a routerLink="/products" class="back-btn">
   Back to Products
-</a>
+</a>-->
+@if (product) {
+
+  <div class="product-details">
+
+    <img [src]="product.image">
+
+    <h2>{{ product.name }}</h2>
+
+    <p>{{ product.description }}</p>
+
+    <p>Price: {{ product.price }} JD</p>
+
+    <p>Category: {{ product.category }}</p>
+
+    @if (product.isAvailable) {
+      <p>In Stock</p>
+    } @else {
+      <p>Out of Stock</p>
+    }
+
+    @if (product.discount > 0) {
+      <p>Discount: {{ product.discount }}%</p>
+    }
+
+  </div>
+
+} @else {
+
+  <h2>Product Not Found</h2>
+
+}
+
+<button routerLink="/products">
+  Back to Products
+</button>

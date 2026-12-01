@@ -23,7 +23,7 @@ export class Categories implements OnInit {
       ];
 
       this.isLoading.set(false);
-
+  
     }, 2000);
 
   }

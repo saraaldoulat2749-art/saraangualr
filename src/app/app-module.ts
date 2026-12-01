@@ -11,7 +11,8 @@ import { ShoppingCart } from './shopping-cart/shopping-cart';
 import { Home } from './home/home';
 import { Categories } from './categories/categories';
 import { NotFound } from './not-found/not-found';
-
+import { AddProduct } from './add-product/add-product';
+import { FormsModule } from '@angular/forms';
 @NgModule({
   declarations: [
     App,
@@ -24,8 +25,9 @@ import { NotFound } from './not-found/not-found';
     Home,
     Categories,
     NotFound,
+    AddProduct,
   ],
-  imports: [BrowserModule, AppRoutingModule],
+  imports: [BrowserModule, AppRoutingModule, FormsModule],
   providers: [provideBrowserGlobalErrorListeners(), provideClientHydration()],
   bootstrap: [App],
 })
