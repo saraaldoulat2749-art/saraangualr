@@ -1,0 +1,24 @@
+<h1>Special Offers</h1>
+
+@if (specialOffers.length === 0) {
+    <p>No special offers available.</p>
+}
+
+@for(p of specialOffers | slice:0:6; track p.id) {
+
+    <div class="offer-card">
+
+        <img [src]="p.image" [alt]="p.name">
+
+        <h3>{{p.name | titlecase}}</h3>
+
+        <p>Original Price: {{p.price | currency:'JOD'}}</p>
+
+        <p>Discount: {{p.discount / 100 | percent}}</p>
+
+        <p>Final Price:
+            {{getFinalPrice(p.price, p.discount) | currency:'JOD'}}
+        </p>
+
+    </div>
+}

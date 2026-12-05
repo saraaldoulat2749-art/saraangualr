@@ -1,0 +1,131 @@
+<!-- @for(c of categories; track c) {
+    <button (click)="selectCategory(c)"
+    [ngClass]="{'active': selectedCategory === c}">
+        {{c | titlecase}} ({{getCategoryCount(c)}})
+    </button>
+}
+@switch (selectedCategory) {
+
+    @case ('Laptops') {
+        <p>Explore our latest laptops.</p>
+    }
+
+    @case ('Smartphones') {
+        <p>Discover our latest smartphones.</p>
+    }
+
+    @case ('Accessories') {
+        <p>Find accessories for your devices.</p>
+    }
+
+    @case ('Gaming') {
+        <p>Discover gaming products.</p>
+    }
+
+    @case ('Home Appliances') {
+        <p>Explore home appliances.</p>
+    }
+
+    @default {
+        <p>Please select a category.</p>
+    }
+}
+
+@if (filteredProducts.length === 0 && selectedCategory !== '') {
+    <p>No products available in this category.</p>
+}
+
+@for(p of filteredProducts; track p.id) {
+    <div>
+        <img [src]="p.image" [alt]="p.name">
+        <h3>{{p.name | titlecase}}</h3>
+        <p>{{p.price | currency:'JOD'}}</p>
+        <p>{{p.discount / 100 | percent}}</p>
+    </div>
+} -->
+    <div class="page-header">
+    <h1>Shop By Category</h1>
+    <p>Find your favorite electronic products</p>
+</div>
+
+<div class="categories-container">
+
+    @for(c of categories; track c) {
+
+        <button (click)="selectCategory(c)"
+                [ngClass]="{'active': selectedCategory === c}">
+
+            {{c | titlecase}} ({{getCategoryCount(c)}})
+
+        </button>
+
+    }
+
+</div>
+
+<div class="category-info">
+
+    <h2>{{selectedCategory | titlecase}}</h2>
+
+    @switch(selectedCategory) {
+
+        @case('Laptops') {
+            <p>Explore our latest laptops.</p>
+        }
+
+        @case('Smartphones') {
+            <p>Discover our latest smartphones.</p>
+        }
+
+        @case('Accessories') {
+            <p>Find accessories for your devices.</p>
+        }
+
+        @case('Gaming') {
+            <p>Discover gaming products.</p>
+        }
+
+        @case('Home Appliances') {
+            <p>Explore home appliances.</p>
+        }
+
+        @default {
+            <p>Please select a category.</p>
+        }
+    }
+
+</div>
+
+@if(filteredProducts.length === 0 && selectedCategory !== '') {
+    <p class="empty-message">
+        No products available in this category.
+    </p>
+}
+
+<div class="products-container">
+
+    @for(p of filteredProducts; track p.id) {
+
+        <div class="product-card">
+
+            <img [src]="p.image" [alt]="p.name">
+
+            <h3>{{p.name | titlecase}}</h3>
+
+            <p class="price">
+                {{p.price | currency:'JOD'}}
+            </p>
+
+            <p class="discount">
+                {{p.discount / 100 | percent}} Discount
+            </p>
+
+            <button [routerLink]="['/products', p.id]">
+                View Details
+            </button>
+
+        </div>
+
+    }
+
+</div>

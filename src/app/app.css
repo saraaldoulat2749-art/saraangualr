@@ -1,0 +1,19 @@
+nav {
+    background-color: #172554;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    color: white;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 10px;
+}
+
+.active {
+    background-color: orange;
+    border-radius: 5px;
+}

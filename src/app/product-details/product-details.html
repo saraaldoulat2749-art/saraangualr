@@ -1,0 +1,35 @@
+@if (product) {
+
+    <img [src]="product.image" [alt]="product.name">
+
+    <h2>{{product.name | titlecase}}</h2>
+
+    <p>Category: {{product.category | titlecase}}</p>
+
+    <p>{{product.description | slice:0:100}}</p>
+
+    <p>Original Price: {{product.price | currency:'JOD'}}</p>
+
+    <p>Discount: {{product.discount / 100 | percent}}</p>
+
+    <p>Final Price:
+        {{getFinalPrice(product.price, product.discount) | currency:'JOD'}}
+    </p>
+
+    <p>Final Price (Decimal):
+        {{getFinalPrice(product.price, product.discount) | number:'1.2-2'}}
+    </p>
+
+    @if (product.isAvailable) {
+        <p>Available</p>
+    }
+    @else {
+        <p>Out of Stock</p>
+    }
+
+}
+@else {
+    <p>Product Not Found</p>
+}
+
+<button routerLink="/products">Back to Products</button>

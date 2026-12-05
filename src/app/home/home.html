@@ -1,0 +1,74 @@
+<!-- <h1 >{{Message | titlecase}}</h1>
+<p>Discover the latest electronics, explore our products, and enjoy amazing offers and discounts.</p>
+
+
+<p>{{totalProducts}}</p>
+<p>{{availableProducts}}</p>
+<p>{{discountedProducts}}</p>
+
+
+@for(p of products | slice:0:4; track p.id){
+    <p><img [src]="p.image"></p>
+    <p>{{p.name}}</p>
+    <p>{{p.price | currency : 'JOD'}}</p>
+    <p>{{p.discount / 100 | percent}}</p>
+    <button  [routerLink]="['/products', p.id]">View Details</button>
+} -->
+<section class="hero">
+    <h1>{{Message | titlecase}}</h1>
+
+    <p>Discover the latest electronics, explore our products,
+       and enjoy amazing offers and discounts.</p>
+
+    <button routerLink="/products">Shop Now</button>
+</section>
+
+<h2 class="section-title">Featured Products</h2>
+
+<div class="products-container">
+
+    @for(p of products | slice:0:4; track p.id) {
+
+        <div class="product-card">
+
+            <img [src]="p.image" [alt]="p.name">
+
+            <h3>{{p.name}}</h3>
+
+            <p class="price">
+                {{p.price | currency:'JOD'}}
+            </p>
+
+            <p class="discount">
+                {{p.discount / 100 | percent}} OFF
+            </p>
+
+            <button [routerLink]="['/products', p.id]">
+                View Details
+            </button>
+
+        </div>
+    }
+
+</div>
+
+<h2 class="section-title">Shopping Statistics</h2>
+
+<div class="statistics">
+
+    <div class="stat-card">
+        <h2>{{totalProducts}}</h2>
+        <p>Total Products</p>
+    </div>
+
+    <div class="stat-card">
+        <h2>{{availableProducts}}</h2>
+        <p>Available Products</p>
+    </div>
+
+    <div class="stat-card">
+        <h2>{{discountedProducts}}</h2>
+        <p>Discounted Products</p>
+    </div>
+
+</div>

@@ -1,0 +1,87 @@
+<!-- @for(p of products;track p.id){
+  <div [ngClass]="{'discounted': p.discount > 0}">
+
+        <img [src]="p.image" [alt]="p.name">
+    <p>{{p.name | uppercase}}</p>
+    <p>{{p.category | titlecase}}</p>
+    <p>{{p.description | slice:0:30}}</p>
+    <p>{{p.price | number:'1.2-2' | currency:'JOD'}}</p>
+    <p [ngStyle]="{'color': p.discount >= 20 ? 'green' : p.discount > 0? 'orange' : 'gray'}">{{p.discount /100 | percent}}</p>
+    
+    @if (p.isAvailable) {
+    <p [ngClass] ="{'available':p.isAvailable}">In Stock</p>
+     }
+     @else {
+    <p [ngClass] ="{'unavailable':!p.isAvailable}">Out Of Stock</p>
+     }
+     
+      @if (p.discount>0) {
+    <p>Special Offer</p>
+     }
+     
+
+    </div>
+
+} -->
+<div class="page-header">
+    <h1>Our Products</h1>
+    <p>Explore our latest electronic products</p>
+</div>
+
+<div class="products-container">
+
+    @for(p of products; track p.id) {
+
+        <div class="product-card"
+             [ngClass]="{'discounted': p.discount > 0}">
+
+            @if(p.discount > 0) {
+                <span class="offer">Special Offer</span>
+            }
+
+            <img [src]="p.image" [alt]="p.name">
+
+            <h3>{{p.name | uppercase}}</h3>
+
+            <p class="category">
+                {{p.category | titlecase}}
+            </p>
+
+            <p class="description">
+                {{p.description | slice:0:30}}
+            </p>
+
+            <p class="price">
+                {{p.price | currency:'JOD':'symbol':'1.2-2'}}
+            </p>
+
+            <p class="discount"
+               [ngStyle]="{'color': p.discount >= 20 ? 'green' : p.discount > 0 ? 'orange' : 'gray'}">
+
+                Discount: {{p.discount / 100 | percent}}
+
+            </p>
+
+            <p class="decimal">
+                Price Value: {{p.price | number:'1.2-2'}}
+            </p>
+
+            @if(p.isAvailable) {
+                <p [ngClass]="{'available': p.isAvailable}">
+                    In Stock
+                </p>
+            }
+            @else {
+                <p [ngClass]="{'unavailable': !p.isAvailable}">
+                    Out Of Stock
+                </p>
+            }
+
+            <button [routerLink]="['/products', p.id]">
+                View Details
+            </button>
+
+        </div>
+    }
+
+</div>
