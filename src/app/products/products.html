@@ -23,7 +23,7 @@
     </div>
 
 } -->
-<div class="page-header">
+<!-- <div class="page-header">
     <h1>Our Products</h1>
     <p>Explore our latest electronic products</p>
 </div>
@@ -75,6 +75,50 @@
                 <p [ngClass]="{'unavailable': !p.isAvailable}">
                     Out Of Stock
                 </p>
+            }
+
+            <button [routerLink]="['/products', p.id]">
+                View Details
+            </button>
+
+        </div>
+    }
+
+</div> -->
+
+<h1>Electronics Products</h1>
+
+<div class="products-container">
+
+    @for(p of products; track p.id) {
+
+        <div class="product-card">
+
+            <img [src]="p.thumbnail" [alt]="p.title">
+
+            <h2>{{ p.title | titlecase }}</h2>
+
+            <p>Price: {{ p.price | currency:'USD' }}</p>
+
+            <p>Category: {{ p.category | titlecase }}</p>
+
+            <p>Brand: {{ p.brand }}</p>
+
+            <p>Rating: {{ p.rating }}</p>
+
+            @if(p.discountPercentage > 0) {
+
+                <p>
+                    Discount:
+                    {{ p.discountPercentage / 100 | percent:'1.0-2' }}
+                </p>
+
+            }
+
+            @if(p.stock > 0) {
+                <p class="in-stock">In Stock</p>
+            } @else {
+                <p class="out-of-stock">Out of Stock</p>
             }
 
             <button [routerLink]="['/products', p.id]">

@@ -1,4 +1,4 @@
-<h1>Special Offers</h1>
+<!-- <h1>Special Offers</h1>
 
 @if (specialOffers.length === 0) {
     <p>No special offers available.</p>
@@ -21,4 +21,40 @@
         </p>
 
     </div>
-}
+} -->
+    <h1>Special Offers</h1>
+
+<div class="products-container">
+
+    @for(p of specialOffers; track p.id) {
+
+        <div class="product-card">
+
+            <img [src]="p.thumbnail" [alt]="p.title">
+
+            <h2>{{ p.title }}</h2>
+
+            <p class="old-price">
+                Original Price:
+                <del>{{ p.price | currency:'USD' }}</del>
+            </p>
+
+            <p class="new-price">
+                Final Price:
+                {{ getFinalPrice(p.price, p.discountPercentage)
+                    | currency:'USD' }}
+            </p>
+
+            <p class="discount">
+                {{ p.discountPercentage / 100 | percent:'1.0-2' }} OFF
+            </p>
+
+            <button [routerLink]="['/products', p.id]">
+                View Details
+            </button>
+
+        </div>
+
+    }
+
+</div>

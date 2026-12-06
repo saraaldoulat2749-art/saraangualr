@@ -13,3 +13,20 @@
 .offer-card h3 {
     color: darkblue;
 }
+.old-price {
+    color: gray;
+}
+
+.new-price {
+    color: green;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.discount {
+    background-color: #f59e0b;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-weight: bold;
+}

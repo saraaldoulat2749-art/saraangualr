@@ -1,0 +1,72 @@
+<div class="cart-container">
+
+    <h1>Shopping Cart</h1>
+
+    @if(getCartItems().length === 0) {
+
+        <h2>Your cart is empty</h2>
+
+        <button routerLink="/products">
+            Continue Shopping
+        </button>
+
+    } @else {
+
+        @for(item of getCartItems(); track item.product.id) {
+
+            <div class="cart-item">
+
+                <img [src]="item.product.thumbnail"
+                     [alt]="item.product.title">
+
+                <div class="cart-info">
+
+                    <h3>{{ item.product.title }}</h3>
+
+                    <p>
+                        Price:
+                        {{ cartService.getFinalPrice(item.product)
+                            | currency:'USD' }}
+                    </p>
+
+                    <p>Quantity: {{ item.quantity }}</p>
+
+                    <p>
+                        Subtotal:
+                        {{ getSubtotal(item) | currency:'USD' }}
+                    </p>
+
+                    <button class="remove-btn"
+                            (click)="removeItem(item.product.id)">
+                        Remove
+                    </button>
+
+                </div>
+
+            </div>
+
+        }
+
+        <div class="cart-summary">
+
+            <h2>
+                Grand Total:
+                {{ getTotal() | currency:'USD' }}
+            </h2>
+
+            <button (click)="clearCart()">
+                Clear Cart
+            </button>
+
+            <button routerLink="/products">
+                Continue Shopping
+            </button>
+            
+            <button class="checkout-btn" routerLink="/checkout">
+    Proceed to Checkout
+</button>
+        </div>
+
+    }
+
+</div>

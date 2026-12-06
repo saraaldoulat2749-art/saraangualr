@@ -43,7 +43,7 @@
         <p>{{p.discount / 100 | percent}}</p>
     </div>
 } -->
-    <div class="page-header">
+    <!-- <div class="page-header">
     <h1>Shop By Category</h1>
     <p>Find your favorite electronic products</p>
 </div>
@@ -128,4 +128,57 @@
 
     }
 
+</div> -->
+<h1>Product Categories</h1>
+
+<div class="categories-container">
+
+    @for(c of categories; track c) {
+
+        <button (click)="selectCategory(c)"
+                [class.active]="selectedCategory === c">
+
+            {{ c | titlecase }}
+            ({{ getCategoryCount(c) }})
+
+        </button>
+
+    }
+
 </div>
+
+@if(selectedCategory !== "") {
+
+    <h2>{{ selectedCategory | titlecase }}</h2>
+
+    <div class="products-container">
+
+        @for(p of filteredProducts; track p.id) {
+
+            <div class="product-card">
+
+                <img [src]="p.thumbnail" [alt]="p.title">
+
+                <h3>{{ p.title }}</h3>
+
+                <p>Price: {{ p.price | currency:'USD' }}</p>
+
+                <p>Brand: {{ p.brand }}</p>
+
+                <p>Rating: {{ p.rating }}</p>
+
+                <button [routerLink]="['/products', p.id]">
+                    View Details
+                </button>
+
+            </div>
+
+        }
+
+    </div>
+
+} @else {
+
+    <p>Please select a category.</p>
+
+}

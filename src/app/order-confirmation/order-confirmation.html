@@ -1,0 +1,77 @@
+<div class="confirmation-container">
+
+    @if(confirmation) {
+
+        <div class="success-header">
+
+            <div class="success-icon">✓</div>
+
+            <h1>Order Placed Successfully!</h1>
+
+            <p>Thank you for shopping with ElectroShop</p>
+
+        </div>
+
+        <div class="customer-info">
+
+            <h2>Order Information</h2>
+
+            <p>Order ID: #{{ confirmation.orderId }}</p>
+
+            <p>Name: {{ confirmation.customer.fullName }}</p>
+
+            <p>Email: {{ confirmation.customer.email }}</p>
+
+            <p>Phone: {{ confirmation.customer.phone }}</p>
+
+            <p>Address: {{ confirmation.customer.address }}</p>
+
+        </div>
+
+        <h2>Ordered Products</h2>
+
+        @for(item of confirmation.items; track item.product.id) {
+
+            <div class="order-product">
+
+                <img [src]="item.product.thumbnail"
+                     [alt]="item.product.title">
+
+                <div>
+
+                    <h3>{{ item.product.title }}</h3>
+
+                    <p>Quantity: {{ item.quantity }}</p>
+
+                </div>
+
+            </div>
+
+        }
+
+        <div class="order-total">
+
+            <h2>
+                Grand Total:
+                {{ confirmation.total | currency:'USD' }}
+            </h2>
+
+        </div>
+
+        <button routerLink="/products">
+            Continue Shopping
+        </button>
+
+    } @else {
+
+        <h2>No Order Found</h2>
+
+        <p>You have not placed an order yet.</p>
+
+        <button routerLink="/products">
+            Browse Products
+        </button>
+
+    }
+
+</div>

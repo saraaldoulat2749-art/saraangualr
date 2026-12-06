@@ -14,7 +14,7 @@
     <p>{{p.discount / 100 | percent}}</p>
     <button  [routerLink]="['/products', p.id]">View Details</button>
 } -->
-<section class="hero">
+<!-- <section class="hero">
     <h1>{{Message | titlecase}}</h1>
 
     <p>Discover the latest electronics, explore our products,
@@ -70,5 +70,58 @@
         <h2>{{discountedProducts}}</h2>
         <p>Discounted Products</p>
     </div>
+
+</div> -->
+<div class="home-container">
+
+    <h1>{{ Message }}</h1>
+
+    <p>Discover the latest electronic products.</p>
+
+    <div class="statistics">
+
+        <div class="stat-card">
+            <h2>{{ totalProducts }}</h2>
+            <p>Total Products</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>{{ availableProducts }}</h2>
+            <p>Available Products</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>{{ discountedProducts }}</h2>
+            <p>Special Offers</p>
+        </div>
+
+    </div>
+
+    <h2>Featured Products</h2>
+
+    <div class="products-container">
+
+        @for(p of products | slice:0:4; track p.id) {
+
+            <div class="product-card">
+
+                <img [src]="p.thumbnail" [alt]="p.title">
+
+                <h3>{{ p.title | titlecase }}</h3>
+
+                <p>{{ p.price | currency:'USD' }}</p>
+
+                <button [routerLink]="['/products', p.id]">
+                    View Details
+                </button>
+
+            </div>
+        }
+
+    </div>
+
+    <button routerLink="/products">
+        View All Products
+    </button>
 
 </div>

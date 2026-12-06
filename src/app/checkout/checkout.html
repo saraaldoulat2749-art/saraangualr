@@ -1,0 +1,108 @@
+<div class="checkout-container">
+
+    <h1>Checkout</h1>
+
+    <form #checkoutForm="ngForm" 
+    (ngSubmit)="checkoutForm.valid && placeOrder()">
+
+        <h2>Customer Information</h2>
+
+        <label>Full Name</label>
+
+        <input type="text"
+               name="fullName"
+               [(ngModel)]="customer.fullName"
+               required>
+
+        <label>Email</label>
+
+        <input type="email"
+               name="email"
+               [(ngModel)]="customer.email"
+               required
+               email>
+
+        <label>Phone Number</label>
+
+        <input type="tel"
+               name="phone"
+               [(ngModel)]="customer.phone"
+               required>
+
+        <label>Delivery Address</label>
+
+        <textarea name="address"
+                  [(ngModel)]="customer.address"
+                  required>
+        </textarea>
+
+        <h2>Order Summary</h2>
+
+        @for(item of getCartItems(); track item.product.id) {
+
+            <div class="order-item">
+
+                <h3>{{ item.product.title }}</h3>
+
+                <p>Quantity: {{ item.quantity }}</p>
+
+                <p>
+                    Subtotal:
+                    {{ cartService.getSubtotal(item)
+                        | currency:'USD' }}
+                </p>
+
+            </div>
+
+        }
+
+        <h2>
+            Grand Total:
+            {{ getTotal() | currency:'USD' }}
+        </h2>
+
+        <button type="submit"
+        [disabled]="checkoutForm.invalid ||
+                    getCartItems().length === 0 ||
+                    isSubmitting ||
+                    orderId !== 0">
+
+    @if(isSubmitting) {
+
+        Processing...
+
+    } @else {
+
+        Place Order
+
+    }
+
+</button>
+@if(successMessage) {
+
+    <p class="success-message">
+
+        {{ successMessage }}
+
+    </p>
+
+    <p>Order ID: {{ orderId }}</p>
+
+}
+
+@if(errorMessage) {
+
+    <p class="error-message">
+
+        {{ errorMessage }}
+
+    </p>
+
+}
+        <button type="button" routerLink="/cart">
+            Back to Cart
+        </button>
+
+    </form>
+
+</div>
